@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none';">
+  <title>SLUICEGATE TACTICS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f1723'/%3E%3Cpath d='M8 2L14 8L8 14L2 8Z' fill='%23e0b35c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <canvas id="battle-canvas" width="1280" height="720" aria-label="Sluicegate Tactics Battlefield"></canvas>
+
+    <header id="hud-top" aria-label="Command Ribbon">
+      <div class="hud-left">
+        <span class="brand-crest">SLUICEGATE</span>
+        <div class="op-pill">
+          <span id="op-code">OP 01/24</span>
+          <span class="sep">·</span>
+          <span id="op-title">Sunstone Aqueduct</span>
+          <span class="sep">·</span>
+          <span id="op-objective">Defeat 4 Raiders</span>
+        </div>
+      </div>
+
+      <div id="turn-ribbon" class="turn-ribbon" aria-label="Turn Order"></div>
+
+      <div class="hud-right">
+        <span id="turn-badge" class="turn-badge">TURN 1/6 PAR</span>
+        <button id="btn-threat" class="hud-btn" type="button" title="Toggle Enemy Threat Overlay [H]">Threat [H]</button>
+        <button id="btn-campaign" class="hud-btn" type="button" title="Campaign Atlas [C]">Campaign [C]</button>
+        <button id="btn-skirmish" class="hud-btn" type="button" title="Seeded Skirmish">Skirmish</button>
+        <button id="btn-audio" class="hud-btn" type="button" title="Toggle Audio [M]">SFX On</button>
+      </div>
+    </header>
+
+    <div id="phase-banner" class="phase-banner hidden" aria-live="polite"></div>
+
+    <aside id="forecast-card" class="forecast-card hidden" aria-live="polite">
+      <div class="forecast-head">
+        <span id="fc-ability">SUNBOLT</span>
+        <span id="fc-lethal" class="lethal-badge hidden">LETHAL!</span>
+      </div>
+      <div class="forecast-metrics">
+        <span id="fc-dmg" class="metric-dmg">15 DMG</span>
+        <span id="fc-hit" class="metric-hit">94% HIT</span>
+      </div>
+      <div class="hp-preview-row">
+        <span id="fc-target-name" class="fc-target-name">Sling Raider</span>
+        <span id="fc-hp-text" class="fc-hp-text">14 → 0</span>
+      </div>
+      <div class="hp-preview-bar">
+        <div id="fc-hp-rem" class="hp-rem"></div>
+        <div id="fc-hp-cut" class="hp-cut"></div>
+      </div>
+      <div id="fc-chips" class="fc-chips"></div>
+    </aside>
+
+    <div id="combat-log" class="combat-log" aria-live="polite"></div>
+
+    <footer id="hud-bottom" aria-label="Ability Dock">
+      <div id="active-unit-card" class="active-unit-card">
+        <div id="active-portrait" class="active-portrait"></div>
+        <div class="active-stats">
+          <div id="active-name" class="active-name">Lyra Arbalest</div>
+          <div id="active-meta" class="active-meta">HP 22/22 · MOV 4 · H2</div>
+        </div>
+      </div>
+
+      <div id="ability-bar" class="ability-bar" role="toolbar" aria-label="Hero Abilities"></div>
+
+      <div class="dock-actions">
+        <button id="btn-undo" class="action-btn" type="button" title="Undo Last Action [Z]">Undo [Z]</button>
+        <button id="btn-end-turn" class="action-btn primary" type="button" title="End Hero Turn [E]">End Turn [E]</button>
+        <button id="btn-reset" class="action-btn" type="button" title="Reset Operation [R]">Reset [R]</button>
+      </div>
+    </footer>
+
+    <section id="victory-panel" class="victory-panel hidden" aria-label="Operation Debrief"></section>
+
+    <div id="campaign-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Campaign Atlas">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h2>Campaign Atlas · 24 Operations</h2>
+            <p class="modal-sub">Four hydraulic citadels across escalating terrain hazards and sluice puzzles</p>
+          </div>
+          <div class="modal-head-actions">
+            <label class="seed-box">Seed <input id="skirmish-seed-input" type="number" min="1" max="99999" value="4042"></label>
+            <button id="btn-launch-skirmish" class="hud-btn accent" type="button">Play Skirmish</button>
+            <button id="btn-close-modal" class="hud-btn" type="button">Close [Esc]</button>
+          </div>
+        </div>
+        <div id="campaign-grid" class="campaign-grid"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
